@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "Admin Panel API",
+    "_postman_id": "1d0d0e4c-7a91-4d9a-97c3-123456789abc",
+    "description": "CRUD API for all entities of the Admin Panel project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TypeParam",
+      "item": [
+        {
+          "name": "GET all TypeParams",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/type-params"
+          }
+        },
+        {
+          "name": "GET TypeParam by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/type-params/1"
+          }
+        },
+        {
+          "name": "POST Create TypeParam",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Геологія\",\n  \"code\": \"GEO\",\n  \"description\": \"Тип параметра геологічний\"\n}"
+            },
+            "url": "{{baseUrl}}/api/type-params"
+          }
+        },
+        {
+          "name": "PUT Update TypeParam",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Геологія 2\",\n  \"code\": \"GEO2\",\n  \"description\": \"Оновлено\"\n}"
+            },
+            "url": "{{baseUrl}}/api/type-params/1"
+          }
+        },
+        {
+          "name": "DELETE TypeParam",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/type-params/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LibParam",
+      "item": [
+        {
+          "name": "GET all LibParams",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/lib-params" }
+        },
+        {
+          "name": "POST Create LibParam",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Глибина свердловини\",\n  \"code\": \"DEPTH\",\n  \"description\": \"Глибина у метрах\"\n}"
+            },
+            "url": "{{baseUrl}}/api/lib-params"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Measure",
+      "item": [
+        {
+          "name": "GET all Measures",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/measures" }
+        },
+        {
+          "name": "POST Create Measure",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Метр\",\n  \"code\": \"M\",\n  \"shortName\": \"м\",\n  \"description\": \"Основна одиниця довжини\"\n}"
+            },
+            "url": "{{baseUrl}}/api/measures"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TypeObj",
+      "item": [
+        {
+          "name": "GET all TypeObjects",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/type-objects" }
+        },
+        {
+          "name": "POST Create TypeObject",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Родовище\",\n  \"shortName\": \"ROD\",\n  \"code\": \"FIELD\",\n  \"description\": \"Тип об’єкта геологічного характеру\"\n}"
+            },
+            "url": "{{baseUrl}}/api/type-objects"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwTparMeas",
+      "item": [
+        {
+          "name": "GET all SwTparMeas",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/sw-tpar-meas" }
+        },
+        {
+          "name": "POST Create SwTparMeas",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"typeParam\": {\"id\": 1},\n  \"measure\": {\"id\": 1}\n}"
+            },
+            "url": "{{baseUrl}}/api/sw-tpar-meas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SwLparTobj",
+      "item": [
+        {
+          "name": "GET all SwLparTobj",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/sw-lpar-tobj" }
+        },
+        {
+          "name": "POST Create SwLparTobj",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"typeObj\": {\"id\": 1},\n  \"libParam\": {\"id\": 1},\n  \"measure\": {\"id\": 1}\n}"
+            },
+            "url": "{{baseUrl}}/api/sw-lpar-tobj"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ]
+}
